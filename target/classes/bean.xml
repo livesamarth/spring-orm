@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans 	xmlns="http://www.springframework.org/schema/beans"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+		xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+       
+	
+	<bean id="Dao" class="com.samarth.StudentDAO">
+		<property name="ht" ref="htemp"></property>
+	</bean>
+	
+	<bean id="htemp" class="org.springframework.orm.hibernate4.HibernateTemplate">
+		<property name="sessionFactory" ref="sf"></property>
+	</bean>
+	
+	<bean id="sf" class="org.springframework.orm.hibernate4.LocalSessionFactoryBean">
+		<property name="mappingResources">
+			<list>
+				<value>Student.hbm.xml</value>
+			</list>
+		</property>
+		<property name="configLocation" value="classpath:hibernate.cfg.xml" />
+		<property name="dataSource" ref="ds"></property>
+	</bean>
+	
+	<bean id="ds" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+		<property name="driverClassName" value="com.mysql.jdbc.Driver"></property>
+		<property name="url" value="jdbc:mysql://localhost:3306/studentdb"></property>
+		<property name="username" value="root"></property>
+		<property name="password" value="toor"></property>
+	</bean>
+	
+</beans>

@@ -26,7 +26,11 @@ public class StudentDAO
 
 	public void getAllDetails() 
 	{
-		List<Student> list = (List<Student>)ht.find("from student");		
+		//Another Method
+//		Session s = ht.getSessionFactory().openSession();
+//		Query q = s.createQuery("from Student");
+//		List<Student> list = q.list();
+		List<Student> list = (List<Student>)ht.find("from Student");		
 		System.out.print(list);
 	}
 
